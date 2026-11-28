@@ -7,14 +7,14 @@ import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { useRouter, useSearchParams } from "next/navigation";
 import { logToConsole } from "@/utils";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { Status } from "@/types";
 import { Oval } from "react-loader-spinner";
 import { AiOutlineEye, AiOutlineEyeInvisible } from "react-icons/ai";
 
 type NewPassword = Record<"password" | "password_confirmation", string>;
 
-export default function CreateNewPassword() {
+function CreateNewPassword() {
   const {
     register,
     formState: { errors },
@@ -175,5 +175,14 @@ export default function CreateNewPassword() {
         </Link>
       </form>
     </div>
+  );
+}
+
+// useSearchParams() needs a Suspense boundary for static prerendering (Next.js 15).
+export default function CreateNewPasswordPage() {
+  return (
+    <Suspense>
+      <CreateNewPassword />
+    </Suspense>
   );
 }

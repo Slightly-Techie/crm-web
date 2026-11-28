@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState, useEffect } from "react";
+import { Suspense, useState, useEffect } from "react";
 import { useForm } from "react-hook-form";
 import Image from "next/image";
 import { API_URL, REGEXVALIDATION } from "@/constants";
@@ -15,7 +15,7 @@ interface FormInputs {
   password: string;
 }
 
-export default function Login() {
+function Login() {
   const {
     register,
     handleSubmit,
@@ -191,5 +191,14 @@ export default function Login() {
         </div>
       </div>
     </div>
+  );
+}
+
+// useSearchParams() needs a Suspense boundary for static prerendering (Next.js 15).
+export default function LoginPage() {
+  return (
+    <Suspense>
+      <Login />
+    </Suspense>
   );
 }

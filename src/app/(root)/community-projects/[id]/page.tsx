@@ -4,7 +4,7 @@ import useEndpoints from "@/services";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { format } from "date-fns";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import Image from "next/image";
 import { ITechie } from "@/types";
 import toast from "react-hot-toast";
@@ -15,8 +15,8 @@ import { useState } from "react";
 import { getApiErrorMessage } from "@/utils";
 import { TEAM_ROLES, type TeamRole } from "@/constants/projects";
 
-const ProjectDetail = ({ params }: any) => {
-  const { id } = params;
+const ProjectDetail = () => {
+  const { id } = useParams<{ id: string }>();
   const { getProjectById, deleteProjectById, getUserProfile, searchTechie, addMemberToProject, removeMemberFromProject, updateProjectTools, removeProjectImage, searchSkills, updateProjectById, getStacks } = useEndpoints();
   const queryClient = useQueryClient();
   const router = useRouter();

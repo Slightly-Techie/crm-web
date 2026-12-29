@@ -61,8 +61,8 @@ function ChallengeModal({
           <h2 className="text-lg font-headline font-semibold text-on-surface">
             {challenge ? "Edit Challenge" : "New Challenge"}
           </h2>
-          <button onClick={onClose} className="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant">
-            <span className="material-symbols-outlined text-base">close</span>
+          <button type="button" aria-label="Close" onClick={onClose} className="p-2 rounded-lg hover:bg-surface-container-high text-on-surface-variant">
+            <span aria-hidden="true" className="material-symbols-outlined text-base">close</span>
           </button>
         </div>
         <div className="p-6 space-y-4">

@@ -23,7 +23,7 @@ const RECURRENCE_OPTIONS = [
   { value: "monthly", label: "Monthly" },
 ];
 
-function MeetingModal({
+export function MeetingModal({
   open,
   onClose,
   initial,
@@ -65,8 +65,8 @@ function MeetingModal({
           <h2 className="text-lg font-bold font-headline text-on-surface">
             {initial ? "Edit Meeting" : "New Meeting"}
           </h2>
-          <button onClick={onClose} className="p-1 rounded-lg hover:bg-surface-container-high">
-            <span className="material-symbols-outlined text-on-surface-variant">close</span>
+          <button type="button" aria-label="Close" onClick={onClose} className="p-1 rounded-lg hover:bg-surface-container-high">
+            <span aria-hidden="true" className="material-symbols-outlined text-on-surface-variant">close</span>
           </button>
         </div>
         <div className="p-6 space-y-4">

@@ -214,8 +214,9 @@ export default function ProfilePage() {
                       onClick={clearAvatarSelection}
                       className="absolute top-2 right-2 w-7 h-7 bg-error/90 text-white rounded-full flex items-center justify-center hover:bg-error transition-colors shadow-md"
                       title="Remove staged photo"
+                      aria-label="Remove staged photo"
                     >
-                      <span className="material-symbols-outlined text-xs">close</span>
+                      <span aria-hidden="true" className="material-symbols-outlined text-xs">close</span>
                     </button>
                   )}
                 </>
